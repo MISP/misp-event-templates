@@ -92,7 +92,7 @@
     "info_template": {
       "type": "string",
       "description": "Plain text with optional {{date}} / {{now}} / {{user}} / {{field:<id>}} variables. Malformed {{...}} sequences are rejected.",
-      "pattern": "^(?:[^{]+|\\{(?!\\{)|\\{\\{(?:date|now|user|field:[a-zA-Z_][a-zA-Z0-9_]*)\\}\\})*$"
+      "pattern": "^(?:[^{]|\\{(?!\\{)|\\{\\{(?:date|now|user|field:[a-zA-Z_][a-zA-Z0-9_]*)\\}\\})*$"
     },
     "event_defaults": {
       "type": "object",
