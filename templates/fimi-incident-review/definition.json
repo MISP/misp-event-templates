@@ -1,0 +1,74 @@
+{
+  "description": "Document a suspected case of foreign information manipulation and interference. Separate channel observations, attribution, reach and effect. Start with distribution restricted to your organisation.",
+  "event_defaults": {
+    "analysis": 0,
+    "distribution": 0,
+    "info_template": "FIMI incident review — {{date}}",
+    "threat_level_id": 4
+  },
+  "library_metadata": {
+    "authors": [
+      {
+        "name": "MISP Project"
+      }
+    ],
+    "compatible_misp_version": "3.0.0",
+    "tags": [
+      "fimi",
+      "disinformation",
+      "incident-review"
+    ]
+  },
+  "misp_default": true,
+  "name": "FIMI incident review",
+  "schema_version": 1,
+  "structure": [
+    {
+      "help": "Use only material authorised for this instance. Avoid personal data and private access links. Review distribution before sharing.",
+      "id": "observation",
+      "label": "Source and scope",
+      "type": "section"
+    },
+    {
+      "help": "Record a public, stable location only when disclosure is permitted. A publication URL alone is no reason to block a site.",
+      "id": "source_url",
+      "label": "Original publication URL",
+      "mandatory": false,
+      "misp": {
+        "category": "Network activity",
+        "to_ids_default": false,
+        "type": "url"
+      },
+      "parent": "observation",
+      "type": "attribute_field"
+    },
+    {
+      "help": "Give the time of acquisition in ISO 8601 format. Record the publication date and monitoring window separately in the report.",
+      "id": "capture_time",
+      "label": "Capture time in UTC",
+      "mandatory": false,
+      "misp": {
+        "category": "Other",
+        "to_ids_default": false,
+        "type": "datetime"
+      },
+      "parent": "observation",
+      "type": "attribute_field"
+    },
+    {
+      "default_content": "## Scope and evidence\n\nWhat question are we reviewing? Give the observation window in UTC, source location, capture time, collection method, coverage gaps and permitted archive or digest references. Which reports share an origin? What was available to the reviewer?\n\n## Actor\n\nWho was observed? Distinguish the channel, the activity set and any proposed operator. Give the basis, alternatives and limits of any attribution. Leave unresolved questions open.\n\n## Behaviour\n\nWhich actions and technical observations are documented? Cite their sources. What other explanations fit?\n\n## Content\n\nWhat appeared, in which language and for which apparent audience? Separate direct observations from interpretation.\n\n## Degree\n\nWhat distribution or engagement was measured, over what period and by whom? Identify duplication or suspected artificial amplification.\n\n## Effect\n\nWhat independent evidence indicates an outcome? If only reach is known, leave effect unknown.\n\n## Response and review\n\nSeparate the proposed response, action taken, timing and measured result. Record the next review date, retention decision and release constraints. Check the report itself for material unavailable to recipients.",
+      "help": "Replace the prompts with observations and limits. Keep unknowns explicit. Use the EEAS Actor, Behaviour, Content, Degree and Effect framework.",
+      "id": "review",
+      "label": "Incident assessment",
+      "mandatory": true,
+      "parent": "observation",
+      "type": "event_report"
+    },
+    {
+      "content": "**After creation** add a dated Analyst Note to the event for each claim. Link the Note to permitted evidence with a Relationship such as `supported-by`. Add any dissent as an Opinion on that Note. For a correction, add a new Note and link it to the earlier one with `supersedes`. Verify distribution on every entry and check the recipient view.",
+      "id": "follow_up",
+      "type": "text_block"
+    }
+  ],
+  "uuid": "11b8a8f7-ee5c-4d86-a5b3-e324012c9458"
+}

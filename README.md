@@ -51,6 +51,7 @@ screenshots, a per-template README) without changing the layout.
 
 | Slug | Use case |
 |---|---|
+| `fimi-incident-review` | Suspected information manipulation. Record the source, distinguish reach from effect and review individual claims with Analyst Data. |
 | `spearphishing-email` | Inbound email reported as suspicious — credential phishing, malware delivery, BEC. Email + attachment objects. |
 | `ransomware-incident` | Ongoing ransomware response — family / variant, affected scope, network indicators, sample hashes, ransom note. |
 | `credential-exposure` | Paste-site dumps, breach marketplace listings, OSINT tips, HIBP-style notifications. |
